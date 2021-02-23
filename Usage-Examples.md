@@ -6,7 +6,7 @@ $ ./FuzzingTool.py -u http://mydomainexample.com/post.php?id= -f sqli.txt -o bli
 
 On this example, you set the POST variables 'login' and 'passw' as entries for the fuzzing test; and also sets the fixed value 'login' for 'user' variable.
 ```
-$ ./FuzzingTool.py -f sqli.txt -u http://mydomainexample.com/controller/user.php --data 'login&passw&user=login'
+$ ./FuzzingTool.py -f /home/profile/wordlists/sqli.txt -u http://mydomainexample.com/controller/user.php --data 'login&passw&user=login'
 ```
 
 #### URL Fuzzing
@@ -14,17 +14,17 @@ You can set the payload mode on URL for the fuzzing test. It's based on the vari
 
 Example for path scanning (added suffixes to the payload):
 ```
-$ ./FuzzingTool.py -f paths.txt -u http://mydomainexample.com/$ --suffix .php,.html
+$ ./FuzzingTool.py -f /home/profile/wordlists/paths.txt -u http://mydomainexample.com/$ --suffix .php,.html
 ```
 Example for subdomain scanning:
 ```
-$ ./FuzzingTool.py -f subdomains.txt -u http://$.mydomainexample.com/ --timeout 4 -V -o subdomains.json
+$ ./FuzzingTool.py -f /home/profile/wordlists/subdomains.txt -u http://$.mydomainexample.com/ --timeout 4 -V -o subdomains.json
 ```
 
 #### Reading raw HTTP request
 On this example, you can read the request content (headers, target, data and method) from a file.
 ```
-$ ./FuzzingTool.py -r data.txt -f sqli.txt -V
+$ ./FuzzingTool.py -r /home/profile/wordlists/raw-http.txt -f sqli.txt -V
 ```
 
 Here we've two examples of request format. The first one is about the raw data sended to server during the request.
