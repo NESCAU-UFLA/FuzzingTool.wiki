@@ -6,7 +6,7 @@ We're not responsible for the misuse of this tool. This project was created for 
    * [Supported OS](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started#supported-os)
    * [Installing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started#installing)
    * [Prerequisites](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started#prerequisites)
- * [List of execution parameters](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters)
+ * [List of Execution Parameters](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters)
  * [Usage Examples](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples)
    * [Data Fuzzing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#data-fuzzing)
    * [URL Fuzzing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#url-fuzzing)
