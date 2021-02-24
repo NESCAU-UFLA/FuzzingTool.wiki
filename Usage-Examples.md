@@ -1,27 +1,31 @@
-#### Data Fuzzing
+### Data Fuzzing
+#### GET Request
 On this example, you set the GET variable 'id' as an entry for the fuzzing test. The parameter values are read from the file 'sqli.txt'.
 ```
 $ ./FuzzingTool.py -u http://mydomainexample.com/post.php?id= -f /home/profile/wordlists/sqli.txt -o blind_sqli.csv
 ```
 
+#### POST Request
 On this example, you set the POST variables 'login' and 'passw' as entries for the fuzzing test; and also sets the fixed value 'login' for 'user' variable.
 ```
 $ ./FuzzingTool.py -f /home/profile/wordlists/sqli.txt -u http://mydomainexample.com/controller/user.php --data 'login&passw&user=login'
 ```
 
-#### URL Fuzzing
+### URL Fuzzing
 You can set the payload mode on URL for the fuzzing test. It's based on the variable '$' position.
-
+#### Path Scanning
 Example for path scanning (added suffixes to the payload):
 ```
 $ ./FuzzingTool.py -f /home/profile/wordlists/paths.txt -u http://mydomainexample.com/$ --suffix .php,.html
 ```
+
+#### Subdomain Scanning
 Example for subdomain scanning:
 ```
 $ ./FuzzingTool.py -f /home/profile/wordlists/subdomains.txt -u http://$.mydomainexample.com/ --timeout 4 -V -o subdomains.json
 ```
 
-#### Reading raw HTTP request
+### Reading raw HTTP request
 On this example, you can read the request content (headers, target, data and method) from a file.
 ```
 $ ./FuzzingTool.py -r /home/profile/wordlists/raw-http.txt -f sqli.txt -V
