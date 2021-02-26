@@ -3,7 +3,6 @@ We're not responsible for the misuse of this tool. This project was created for 
 
 ## Table of Contents
  * [Getting Started](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started)
-   * [Supported OS](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started#supported-os)
    * [Installing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started#installing)
    * [Prerequisites](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started#prerequisites)
  * [List of Execution Parameters](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters)
