@@ -96,10 +96,10 @@ Upgrade-Insecure-Requests: 1
 User=Login&Login=$&Pass=$
 ```
 
-### GET Reqyest
+### GET Request
 Raw http example for GET request:
 ```
-POST /post.php?id=5 HTTP/1.1
+GET /post.php?id=5 HTTP/1.1
 Host: localhost
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
@@ -114,7 +114,7 @@ Upgrade-Insecure-Requests: 1
 ```
 On this example we'll make both GET parameter fuzzing, and also HTTP headers fuzzing (look the Cookie header):
 ```
-POST /post.php?id=$ HTTP/1.1
+GET /post.php?id=$ HTTP/1.1
 Host: localhost
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
@@ -130,7 +130,7 @@ Upgrade-Insecure-Requests: 1
 
 ### Path scanning
 ```
-POST /$ HTTP/1.1
+GET /$ HTTP/1.1
 Host: localhost
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
@@ -146,7 +146,7 @@ Upgrade-Insecure-Requests: 1
 
 ### Subdomain scanning
 ```
-POST / HTTP/1.1
+GET / HTTP/1.1
 Host: $.mydomainexample.com
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
