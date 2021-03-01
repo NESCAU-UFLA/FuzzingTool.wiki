@@ -1,4 +1,4 @@
-**Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to `FuzzingTool`.
+**Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to `FuzzingTool`
 
 ## Data Fuzzing
 ### GET Request
