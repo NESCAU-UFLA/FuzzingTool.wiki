@@ -1,3 +1,5 @@
+**Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to just `FuzzingTool`.
+
 ## Data Fuzzing
 ### GET Request
 On this example, you set the GET variable 'id' as an entry for the fuzzing test. The parameter values are read from the file 'sqli.txt'.
