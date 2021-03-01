@@ -58,7 +58,8 @@ On this example, you can read the request content (headers, target, data and met
 $ ./FuzzingTool.py -r /home/profile/wordlists/raw-http.txt -f sqli.txt -V
 ```
 
-Here we've two examples of request format. The first one is about the raw data sended to server during the request.
+### POST Request
+Here we've two examples of raw POST request format. The first one is about the raw data sended to server during the request.
 ```
 POST /controller/user.php HTTP/1.1
 Host: localhost
@@ -77,7 +78,7 @@ Upgrade-Insecure-Requests: 1
 User=Login&Login=usr&Pass=usr
 ```
 
-This other is a modified version of the Raw, to be readable for the FuzzingTool. Note that the POST data was changed, and removed the Cookie from the HTTP Header (we don't want to send the Cookie as part of the request on this example).
+This other is a modified version of the raw, to be readable for the FuzzingTool. Note that the POST data was changed, and removed the Cookie from the HTTP Header (we don't want to send the Cookie as part of the request on this example).
 ```
 POST /controller/user.php HTTP/1.1
 Host: localhost
@@ -92,7 +93,71 @@ Connection: keep-alive
 Referer: http://localhost/index.php
 Upgrade-Insecure-Requests: 1
 
-User=Login&Login&Pass
+User=Login&Login=$&Pass=$
+```
+
+### GET Reqyest
+Raw http example for GET request:
+```
+POST /post.php?id=5 HTTP/1.1
+Host: localhost
+User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
+Accept-Language: en-US,en;q=0.5
+Accept-Encoding: gzip, deflate
+Content-Type: application/x-www-form-urlencoded
+Origin: http://localhost
+Connection: keep-alive
+Referer: http://localhost/index.php
+Cookie: PHPSESSID=agkkekwsukpvurjmfcasaslj61l
+Upgrade-Insecure-Requests: 1
+```
+On this example we'll make both GET parameter fuzzing, and also HTTP headers fuzzing (look the Cookie header):
+```
+POST /post.php?id=$ HTTP/1.1
+Host: localhost
+User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
+Accept-Language: en-US,en;q=0.5
+Accept-Encoding: gzip, deflate
+Content-Type: application/x-www-form-urlencoded
+Origin: http://localhost
+Connection: keep-alive
+Referer: http://localhost/index.php
+Cookie: PHPSESSID=$agkkekwsukpvurjmfcasaslj61l$
+Upgrade-Insecure-Requests: 1
+```
+
+### Path scanning
+```
+POST /$ HTTP/1.1
+Host: localhost
+User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
+Accept-Language: en-US,en;q=0.5
+Accept-Encoding: gzip, deflate
+Content-Type: application/x-www-form-urlencoded
+Origin: http://localhost
+Connection: keep-alive
+Referer: http://localhost/index.php
+Cookie: PHPSESSID=agkkekwsukpvurjmfcasaslj61l
+Upgrade-Insecure-Requests: 1
+```
+
+### Subdomain scanning
+```
+POST / HTTP/1.1
+Host: $.mydomainexample.com
+User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
+Accept-Language: en-US,en;q=0.5
+Accept-Encoding: gzip, deflate
+Content-Type: application/x-www-form-urlencoded
+Origin: http://localhost
+Connection: keep-alive
+Referer: http://localhost/index.php
+Cookie: PHPSESSID=agkkekwsukpvurjmfcasaslj61l
+Upgrade-Insecure-Requests: 1
 ```
 
 **Note**: FuzzingTool can't determine what is the url scheme based on the file. The default scheme is http. If you want to set a custom scheme, insert the argument `--scheme`
