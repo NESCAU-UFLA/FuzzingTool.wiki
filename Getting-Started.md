@@ -1,6 +1,6 @@
 Before we start the *penetration testings*, take a look at the **installing** and **prerequisites**.
 
-### Installing
+## Installing
 FuzzingTool is now on Pypi! You can install with:
 ```
 $ pip install FuzzingTool
@@ -8,7 +8,7 @@ $ pip install FuzzingTool
 
 Or if you want to install it manually, download the last release or clone this repository, and also follow the next prerequisites.
 
-### Prerequisites
+## Prerequisites
 * Install the requests python package
 ```
 $ pip install requests
