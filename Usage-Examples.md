@@ -192,5 +192,5 @@ Upgrade-Insecure-Requests: 1
 
 **Note**: FuzzingTool can't determine what is the url scheme based on the file. The default scheme is http. If you want to set a custom scheme, insert the argument `--scheme`
 ```
-$ ./FuzzingTool.py -r ~/wordlists/raw-http.txt -w sqli.txt --scheme https -V
+$ ./FuzzingTool.py -r ~/wordlists/raw-http.txt --scheme https -w ~/wordlists/sqli.txt -V
 ```
