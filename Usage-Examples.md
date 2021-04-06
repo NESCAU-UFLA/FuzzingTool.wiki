@@ -1,30 +1,35 @@
 **Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to `FuzzingTool`
 
-## Data Fuzzing
-### GET Request
-On this example, you set the GET variable 'id' as an entry for the fuzzing test. The parameter values are read from the file 'sqli.txt'.
+## Http verb Fuzzing
 ```
-$ ./FuzzingTool.py -u http://mydomainexample.com/post.php?id= -f /home/profile/wordlists/sqli.txt -o blind_sqli.csv
+$ ./FuzzingTool.py -u https://mydomainexample.com/edit.php -X POS$T,PUT -d 'id=5&action=insert' -w ~/wordlists/methods.txt
+```
+
+## Data Fuzzing
+### Parameter data fuzzing
+On this example, you set the parameter variable 'id' as an entry for the fuzzing test. The payloads are read from the file 'sqli.txt'. If no http verb is specified, GET request method will be used by default.
+```
+$ ./FuzzingTool.py -u https://mydomainexample.com/post.php?id= -w ~/wordlists/sqli.txt -o blind_sqli.csv
 ```
 If you want to test more than one parameter, you can just do something like that on url:
 ```
 http://mydomainexample.com/post.php?id=$&user=$
 ```
 
-### POST Request
-On this example, you set the POST variables 'login' and 'passw' as entries for the fuzzing test; and also sets the fixed value 'login' for 'user' variable.
+### Body data fuzzing
+On this example, you set the body data variables 'login' and 'passw' as entries for the fuzzing test; and also sets the fixed value 'login' for 'user' variable. If no http verb is specified, POST request method will be used by default.
 ```
-$ ./FuzzingTool.py -f /home/profile/wordlists/sqli.txt -u http://mydomainexample.com/controller/user.php --data 'login&passw&user=login'
+$ ./FuzzingTool.py -w ~/wordlists/sqli.txt -u https://mydomainexample.com/controller/user.php -d 'login&passw&user=login'
 ```
 
-**Keep in mind**: FuzzingTool will ask you for a data comparator, to be used for exclude responses based on length or time. But the app looks first for the response status code before look at these elements. So, if you are testing Blind SQLi Time-Based, make sure to allow status code 500 if the server raises internal server error responses.
+**Keep in mind**: If neither match results by size or by elapsed time are set, FuzzingTool will ask you for a data comparator to be used for match responses, based on length or elapsed time. But the app looks first for the response status code before look at these elements. So, if you are testing Blind SQLi Time-Based, make sure to allow status code 500 if the server raises internal server error responses.
 
 ## URL Fuzzing
 You can set the payload mode on URL for the fuzzing test. It's based on the variable '$' position too.
 ### Path Scanning
 Example for path scanning (added suffixes to the payload):
 ```
-$ ./FuzzingTool.py -f /home/profile/wordlists/paths.txt -u http://mydomainexample.com/$ --suffix .php,.html
+$ ./FuzzingTool.py -w ~/wordlists/paths.txt -u http://mydomainexample.com/$ --suffix .php,.html
 ```
 If your file paths.txt looks like this:
 ```
@@ -51,16 +56,20 @@ http://mydomainexample.com/$/admin.php # <-- enumerate paths
 ### Subdomain Scanning
 Example for subdomain scanning:
 ```
-$ ./FuzzingTool.py -f /home/profile/wordlists/subdomains.txt -u http://$.mydomainexample.com/ --timeout 4 -V -o subdomains.json
+$ ./FuzzingTool.py -w ~/wordlists/subdomains.txt -u http://$.mydomainexample.com/ --timeout 4 -V -o subdomains.json
 ```
 
 ## Reading raw HTTP request
-On this example, you can read the request content (headers, target, data and method) from a file.
+On this example, you can read the raw http request from a file.
 ```
-$ ./FuzzingTool.py -r /home/profile/wordlists/raw-http.txt -f sqli.txt -V
+$ ./FuzzingTool.py -r ~/wordlists/raw-http.txt -w ~/wordlists/sqli.txt -V
+```
+You can also read multiple raw https for more than one target.
+```
+$ ./FuzzingTool.py -r ~/wordlists/raw-http1.txt -r ~/wordlists/raw-http2.txt -w ~/wordlists/sqli.txt -V
 ```
 
-### POST Request
+### Data Fuzzing
 Here we've two examples of raw POST request format. The first one is about the raw data sended to server during the request.
 ```
 POST /controller/user.php HTTP/1.1
@@ -69,7 +78,7 @@ User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Fire
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
 Accept-Language: en-US,en;q=0.5
 Accept-Encoding: gzip, deflate
-Content-Type: application/x-www-form-urlencoded
+Content-Type: application/x-www-worm-urlencoded
 Content-Length: 40
 Origin: http://localhost
 Connection: keep-alive
@@ -80,7 +89,7 @@ Upgrade-Insecure-Requests: 1
 User=Login&Login=usr&Pass=usr
 ```
 
-This other is a modified version of the raw, to be readable for the FuzzingTool. Note that the POST data was changed, and removed the Cookie from the HTTP Header (we don't want to send the Cookie as part of the request on this example).
+This other is a modified version of the raw, to be readable for the FuzzingTool. Note that the body data was changed, and removed the Cookie from the HTTP Header (we don't want to send the Cookie as part of the request on this example).
 ```
 POST /controller/user.php HTTP/1.1
 Host: localhost
@@ -88,7 +97,7 @@ User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Fire
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
 Accept-Language: en-US,en;q=0.5
 Accept-Encoding: gzip, deflate
-Content-Type: application/x-www-form-urlencoded
+Content-Type: application/x-www-worm-urlencoded
 Content-Length: 40
 Origin: http://localhost
 Connection: keep-alive
@@ -98,7 +107,7 @@ Upgrade-Insecure-Requests: 1
 User=Login&Login=$&Pass=$
 ```
 
-### GET Request
+### Parameter Fuzzing
 Raw http example for GET request:
 ```
 GET /post.php?id=5 HTTP/1.1
@@ -107,14 +116,14 @@ User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Fire
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
 Accept-Language: en-US,en;q=0.5
 Accept-Encoding: gzip, deflate
-Content-Type: application/x-www-form-urlencoded
+Content-Type: application/x-www-worm-urlencoded
 Origin: http://localhost
 Connection: keep-alive
 Referer: http://localhost/index.php
 Cookie: PHPSESSID=agkkekwsukpvurjmfcasaslj61l
 Upgrade-Insecure-Requests: 1
 ```
-On this example we'll make both GET parameter fuzzing, and also HTTP headers fuzzing (look the Cookie header):
+On this example we'll make both parameter fuzzing and HTTP headers fuzzing (look the Cookie header):
 ```
 GET /post.php?id=$ HTTP/1.1
 Host: localhost
@@ -122,12 +131,31 @@ User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Fire
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
 Accept-Language: en-US,en;q=0.5
 Accept-Encoding: gzip, deflate
-Content-Type: application/x-www-form-urlencoded
+Content-Type: application/x-www-worm-urlencoded
 Origin: http://localhost
 Connection: keep-alive
 Referer: http://localhost/index.php
 Cookie: PHPSESSID=$agkkekwsukpvurjmfcasaslj61l$
 Upgrade-Insecure-Requests: 1
+```
+
+### Using multiple http verbs
+Same example as using POST, but now with more than one http verb.
+```
+POST,PUT /controller/user.php HTTP/1.1
+Host: localhost
+User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
+Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
+Accept-Language: en-US,en;q=0.5
+Accept-Encoding: gzip, deflate
+Content-Type: application/x-www-worm-urlencoded
+Content-Length: 40
+Origin: http://localhost
+Connection: keep-alive
+Referer: http://localhost/index.php
+Upgrade-Insecure-Requests: 1
+
+User=Login&Login=$&Pass=$
 ```
 
 ### Path scanning
@@ -138,7 +166,7 @@ User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Fire
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
 Accept-Language: en-US,en;q=0.5
 Accept-Encoding: gzip, deflate
-Content-Type: application/x-www-form-urlencoded
+Content-Type: application/x-www-worm-urlencoded
 Origin: http://localhost
 Connection: keep-alive
 Referer: http://localhost/index.php
@@ -154,7 +182,7 @@ User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Fire
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
 Accept-Language: en-US,en;q=0.5
 Accept-Encoding: gzip, deflate
-Content-Type: application/x-www-form-urlencoded
+Content-Type: application/x-www-worm-urlencoded
 Origin: http://localhost
 Connection: keep-alive
 Referer: http://localhost/index.php
@@ -164,5 +192,5 @@ Upgrade-Insecure-Requests: 1
 
 **Note**: FuzzingTool can't determine what is the url scheme based on the file. The default scheme is http. If you want to set a custom scheme, insert the argument `--scheme`
 ```
-$ ./FuzzingTool.py -r /home/profile/wordlists/raw-http.txt -f sqli.txt --scheme https -V
+$ ./FuzzingTool.py -r ~/wordlists/raw-http.txt -w sqli.txt --scheme https -V
 ```
