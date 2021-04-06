@@ -4,6 +4,12 @@ FuzzingTool is a web penetration testing tool, that handles with fuzzing. After 
 ## Disclaimer
 We're not responsible for the misuse of this tool. This project was created for educational purposes and should not be used in environments without legal authorization.
 
+## References
+ * [wfuzz](https://github.com/xmendez/wfuzz) - Web application fuzzer by [@Xavi Mendez](https://github.com/xmendez);
+ * [dirsearch](https://github.com/maurosoria/dirsearch) - Web path scanner by [@Mauro Soria](https://github.com/maurosoria);
+ * [Turbo Search](https://github.com/helviojunior/turbosearch) - The most powerfull Web Content Scanner by [@Helvio Junior](https://github.com/helviojunior);
+ * [fuff](https://github.com/ffuf/ffuf) - Fast web fuzzer written in Go by [Fuff](https://github.com/ffuf)
+
 ## Table of Contents
  * [Getting Started](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started)
    * [Installing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started#installing)
