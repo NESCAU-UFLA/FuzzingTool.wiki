@@ -9,6 +9,7 @@ We're not responsible for the misuse of this tool. This project was created for 
  * [dirsearch](https://github.com/maurosoria/dirsearch) - Web path scanner by [@Mauro Soria](https://github.com/maurosoria);
  * [Turbo Search](https://github.com/helviojunior/turbosearch) - The most powerfull Web Content Scanner by [@Helvio Junior](https://github.com/helviojunior);
  * [fuff](https://github.com/ffuf/ffuf) - Fast web fuzzer written in Go by [Fuff](https://github.com/ffuf)
+ * [headerFuzzer.sh](https://github.com/bminossi/titaniumDigger/blob/main/headerFuzzer.sh) - A header fuzzer written in bash by [@Bruno Menozzi](https://github.com/bminossi)
 
 ## Table of Contents
  * [Getting Started](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started)
