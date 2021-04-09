@@ -23,6 +23,7 @@ FuzzingTool wouldn't be what it is today without these projects, I recommend you
    * [Match options](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters/#match-options)
    * [More options](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters/#more-options)
  * [Usage Examples](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples)
+   * [HTTP verb Fuzzing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#http-verb-fuzzing)
    * [Data Fuzzing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#data-fuzzing)
    * [URL Fuzzing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#url-fuzzing)
    * [Reading raw HTTP request](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#reading-raw-http-request)
