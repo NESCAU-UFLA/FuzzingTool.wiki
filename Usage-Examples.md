@@ -1,6 +1,12 @@
 **Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to `FuzzingTool`
 
 ## Http verb Fuzzing
+On FuzzingTool you can set multiple http verbs, and also fuzz them! Here's an example:
+```
+$ ./FuzzingTool.py -u https://mydomainexample.com/edit.php -X $ -d 'id=5&action=insert' -w ~/wordlists/methods.txt
+```
+
+Now here's an example for inner http verb fuzzing:
 ```
 $ ./FuzzingTool.py -u https://mydomainexample.com/edit.php -X POS$T,PUT -d 'id=5&action=insert' -w ~/wordlists/methods.txt
 ```
