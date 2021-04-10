@@ -1,13 +1,12 @@
 **Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to `FuzzingTool`
 
-## Default scanners
-### Base results format
+## Base results format
 The base result for all the scanners include this format (at least):
 ```
 { requestIndex, requestMethod, payload, RTT, requestElapsedTime, responseElapsedTime, responseStatus, responseLength, responseQuantityOfWords, responseQuantityOfLines }
 ```
 
-### Matching results
+## Matching results
 Every scanner does a match analysis on FuzzingTool result before any other specific scan.
 You can match results based on response: status code `-Mc`, length `-Ms` and elapsed time `-Mt`. 
 
@@ -34,6 +33,7 @@ Combine match options to perform a precise analysis.
 $ ./FuzzingTool.py -u https://mydomainexample.com/post.php?id= -w ~/wordlists/sqli.txt -Mc 500 -Mt 20 -t 50
 ```
 
+## Default scanners
 ### DataScanner
 The DataScanner is the default scanner for DataFuzzing type of fuzzing. This scanner add two new attributes for the result:
 ```
