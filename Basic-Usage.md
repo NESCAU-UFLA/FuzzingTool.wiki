@@ -73,3 +73,11 @@ Example:
 ```
 ./FuzzingTool.py -u https://$.domain.com/ -w [cpanel,admin,wp-admin,mail]
 ```
+You can set a range (integer or alphabet) inside or outside of a payload. Only accepts one range per payload. For example:
+```
+-w [0-10] # Produces [0, 1, 2, 3, ..., 10]
+-w [a-z] # Produces [a, b, c, d, ..., z]
+-w [PAY0-10LOAD] # Produces [PAY0LOAD, PAY1LOAD, PAY2LOAD, ..., PAY10LOAD]
+-w ['PAY\-LOAD'] # Produces [PAY-LOAD]
+-w [init, 0-10, end1, end2] # Produces [init, 0, 1, 2, 3, ..., 10, end1, end2]
+```
