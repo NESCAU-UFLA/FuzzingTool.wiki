@@ -48,7 +48,7 @@ FuzzingToolResult += { redirected }
 ```
 
 ### SubdomainScanner
-The SubdomainScanner is the default scanner for URL SubdomainFuzzing type of fuzzing. This scanner add one new attributes for the result:
+The SubdomainScanner is the default scanner for URL SubdomainFuzzing type of fuzzing. This scanner add one new attribute for the result:
 ```
 FuzzingToolResult += { targetIp }
 ```
