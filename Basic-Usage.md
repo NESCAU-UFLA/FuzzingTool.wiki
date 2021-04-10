@@ -52,3 +52,24 @@ The SubdomainScanner is the default scanner for URL SubdomainFuzzing type of fuz
 ```
 FuzzingToolResult += { targetIp }
 ```
+
+## Default Dictionaries
+### FileDictionary
+The file dictionary build the wordlist based on a file.
+```
+-w ~/example/directory/wordlist.txt
+```
+Example:
+```
+./FuzzingTool.py -u https://$.domain.com/ -w ~/wordlists/subdomains.csv
+```
+
+### ListDictionary
+The list dictionary build the wordlist based on a payload list gived in the terminal.
+```
+-w [payload1,payload2,...]
+```
+Example:
+```
+./FuzzingTool.py -u https://$.domain.com/ -w [cpanel,admin,wp-admin,mail]
+```
