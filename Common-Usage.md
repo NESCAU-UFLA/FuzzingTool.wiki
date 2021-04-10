@@ -13,7 +13,7 @@ You can match results based on response: status code `-Mc`, length `-Ms` and ela
 
 **Match by status code**: Set a single, a list or a range of status code to match.
 ```
--Mt 500 # Set only status code 500
+-Mc 500 # Set only status code 500
 -Mc 200,301,302 # Set a list of status codes; including 200, 301 and 302
 -Mc 500-600 # Set a range of status codes; 500 <= status <= 600
 -Mc 200,301,302,500-600 # Combination of the previous examples
