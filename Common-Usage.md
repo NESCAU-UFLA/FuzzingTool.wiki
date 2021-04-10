@@ -1,6 +1,6 @@
 **Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to `FuzzingTool`
 
-## Scanners
+## Default scanners
 ### Base results format
 The base result for all the scanners include this format (at least):
 ```
