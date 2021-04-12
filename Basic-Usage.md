@@ -33,6 +33,23 @@ Combine match options to perform a precise analysis.
 $ ./FuzzingTool.py -u https://mydomainexample.com/post.php?id= -w ~/wordlists/sqli.txt -Mc 500 -Mt 20 -t 50
 ```
 
+## Blacklisting status codes
+With setting a status code to blacklist, you avoid the FuzzingTool to keep doing fuzzing tests when a unwanted status is detected.
+```
+--blacklist-status STATUS:ACTION
+# Available actions: skip | wait
+--blacklist-status STATUS:skip # Skips the current target
+--blacklist-status STATUS:wait=SECONDS # Pause the app for some seconds
+```
+For example, if you don't want to stress the server or cause internal errors, just skip the current target when detecting code 500:
+```
+--blacklist-status 500:skip
+```
+Another example, if the server rejects your requests (status 429) you can pause the app for some seconds:
+```
+--blacklist-status 429:wait=300 # Will wait for 5 minutes before resume the app
+```
+
 ## Default scanners
 ### DataScanner
 The DataScanner is the default scanner for DataFuzzing type of fuzzing. This scanner add two new attributes for the result:
