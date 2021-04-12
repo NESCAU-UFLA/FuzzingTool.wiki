@@ -21,14 +21,12 @@
 | Argument | Required | Description | Default |
 | :--- | :---: | :--- | :---: |
 | `-w` | Yes | Define the wordlist dictionary | |
+| `-e` | No | Define the encoder used on payloads | |
 | `--prefix` | No | Define the prefix used with payload |  |
 | `--suffix` | No | Define the suffix used with payload |  |
 | `--upper` | No | Set the uppercase case for the payloads | |
 | `--lower` | No | Set the lowercase case for the payloads | |
 | `--capitalize` | No | Set the capitalize case for the payloads | |
-| `--bin` | No | Set the binary encode for the payloads | |
-| `--hex` | No | Set the hexadecimal encode for the payloads | |
-| `--htmlentity` | No | Set the html entities escape for the payloads | |
 
 ## Match options
 | Argument | Required | Description | Default |
@@ -45,3 +43,4 @@
 | `--delay` | No | Define the delay between each request (in seconds) | 0 |
 | `-t` | No | Define the number of threads used in the tests | 1 |
 | `-o` | No | Define the report format | txt |
+| `--blacklist-status` | No | Blacklist a status code from response, and take an action when is detected | |
