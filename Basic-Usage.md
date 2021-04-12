@@ -49,6 +49,10 @@ Another example, if the server rejects your requests (status 429) you can pause 
 ```
 --blacklist-status 429:wait=300 # Will wait for 5 minutes before resume the app
 ```
+For multiple status codes, just separate them with a comma:
+```
+--blacklist-status 429,500:skip
+```
 
 ## Default scanners
 ### DataScanner
