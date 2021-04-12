@@ -10,7 +10,7 @@ The base result for all the scanners include this format (at least):
 Every scanner does a match analysis on FuzzingTool result before any other specific scan.
 You can match results based on response: status code `-Mc`, length `-Ms` and elapsed time `-Mt`. 
 
-**Match by status code**: Set a single, a list or a range of status code to match.
+**Match by status code**: Set a single, a list, or a range of status code to match.
 ```
 -Mc 500 # Set only status code 500
 -Mc 200,301,302 # Set a list of status codes; including 200, 301 and 302
