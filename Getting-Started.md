@@ -1,3 +1,5 @@
+**PS**: At the moment, FuzzingTool is only working nice on Linux distributions.
+
 Before we start the *penetration testings*, take a look at the **installing** and **prerequisites**.
 
 ## Installing
