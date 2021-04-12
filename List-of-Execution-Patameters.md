@@ -43,4 +43,4 @@
 | `--delay` | No | Define the delay between each request (in seconds) | 0 |
 | `-t` | No | Define the number of threads used in the tests | 1 |
 | `-o` | No | Define the report format | txt |
-| `--blacklist-status` | No | Blacklist a status code from response, and take an action when is detected | |
+| `--blacklist-status` | No | Blacklist status codes from response, and take an action when one is detected | |
