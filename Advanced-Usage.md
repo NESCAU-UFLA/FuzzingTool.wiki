@@ -47,12 +47,6 @@ Example to make a stress request on target (blank payloads):
 ```
 
 ## Encoders
-### BinEncoder
-Encodes the payload into binary format.
-```
--e BinEncoder
-```
-
 ### HexEncoder
 Encodes the payload into hexadecimal format.
 ```
