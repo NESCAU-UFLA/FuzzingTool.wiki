@@ -37,9 +37,9 @@ The overflow dictionary build the wordlist for overflow purposes. You can set th
 ```
 -w OverflowDictionary=QUANTITY_OF_PAYLOADS,INIT_PAYLOAD:PAYLOAD:END_PAYLOAD
 ```
-Example to get etc/passwd:
+Example to get etc/passwd by Path Traversal:
 ```
-./FuzzingTool.py -u https://domainexample.com/$ -w OverflowDictionary=1000,:../:etc/passwd
+./FuzzingTool.py -u https://domainexample.com/$ -w OverflowDictionary=10,:../:etc/passwd
 ```
 Example to make a stress request on target (blank payloads):
 ```
