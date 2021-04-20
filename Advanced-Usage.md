@@ -39,7 +39,7 @@ The overflow dictionary build the wordlist for overflow purposes. You can set th
 ```
 Example to get etc/passwd by Path Traversal:
 ```
-./FuzzingTool.py -u https://domainexample.com/$ -w OverflowDictionary=10,:../:etc/passwd
+./FuzzingTool.py -u https://domainexample.com/?page=$ -w OverflowDictionary=10,:../:etc/passwd
 ```
 Example to make a stress request on target (blank payloads):
 ```
