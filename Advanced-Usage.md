@@ -66,7 +66,7 @@ Escape HTML entities on payload.
 ```
 
 ### UrlEncoder
-Replace special characters in string using the %xx escape. Letters, digits, and the characters '_.-~' are never quoted. If a encode level is not provided, the default is 1 for the encode level.
+Replace special characters in string using the %xx escape. Letters, digits, and the characters '_.-~' are never quoted. If an encode level is not provided, the default is 1 for the encode level.
 ```
 -e UrlEncoder=ENCODE_LEVEL
 ```
