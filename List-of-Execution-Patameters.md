@@ -10,7 +10,7 @@
 | `--scheme` | No | Define the scheme used in the URL | http |
 | `-u` | Yes/No | Define the target URL | |
 | `-X` | No | Define the request http verbs (method) | |
-| `-d` | Yes/No | Define the request body data | |
+| `-d` | No | Define the request body data | |
 | `--proxy` | No | Define the proxy | |
 | `--proxies` | No | Define the file with a list of proxies | |
 | `--cookie` | No | Define the HTTP Cookie header value | |
