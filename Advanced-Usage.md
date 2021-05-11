@@ -11,14 +11,14 @@ Example:
 ./FuzzingTool.py -u https://domainexample.com/?search=$ -w ~/wordlists/xss.txt --scanner ReflectedScanner
 ```
 
-### GrepScanner
+### FindScanner
 The grep scanner extends the <a href="https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#datascanner" target="_blank">DataScanner</a>, searching for a match REGEX on response body.
 ```
---scanner GrepScanner=REGEX
+--scanner FindScanner=REGEX
 ```
 Example:
 ```
-./FuzzingTool.py -u https://domainexample.com/?id=$ -w ~/wordlists/sqli.txt --scanner GrepScanner='SQL Syntax'
+./FuzzingTool.py -u https://domainexample.com/?id=$ -w ~/wordlists/sqli.txt --scanner FindScanner='SQL Syntax'
 ```
 
 ## Custom dictionaries
