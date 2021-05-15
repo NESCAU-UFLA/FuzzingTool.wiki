@@ -11,7 +11,11 @@ $ pip install FuzzingTool
 Or if you want to install it manually, download the last release or clone this repository, and also follow the next prerequisites.
 
 ## Prerequisites
-* Install the requests python package
-```
-$ pip install requests
-```
+ * Install the requests python package
+ ```
+ $ pip install requests
+ ```
+ * Install the BeautifulSoup python package
+ ```
+ $ pip install beautifulsoup4
+ ```
