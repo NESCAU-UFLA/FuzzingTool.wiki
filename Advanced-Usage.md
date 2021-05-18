@@ -46,6 +46,16 @@ Example to make a stress request on target (blank payloads):
 ./FuzzingTool.py -u https://domainexample.com/ -w Overflow=50000
 ```
 
+### DnsZone
+The DNS Zone dictionary tries to build a wordlist, for SubdomainFuzzing purposes, based on a DNS Zone Transfer request for the target.
+```
+-w DnsZone=DOMAIN
+```
+Example:
+```
+./FuzzingTool.py -u https://$.domainexample.com/ -w DnsZone=domainexample.com
+```
+
 ## Encoders
 ### Hex
 Encodes the payload into hexadecimal format.
