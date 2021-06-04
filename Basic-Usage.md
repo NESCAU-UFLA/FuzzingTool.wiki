@@ -90,9 +90,9 @@ The SubdomainScanner is the default scanner for URL SubdomainFuzzing type of fuz
 result._custom['ip'] =  targetIp
 ```
 
-## Default Dictionaries
-### FileDictionary
-The file dictionary build the wordlist based on a file.
+## Default wordlists
+### FileWordlist
+The file wordlist build the wordlist based on a file.
 ```
 -w ~/example/directory/wordlist.txt
 ```
@@ -101,8 +101,8 @@ Example:
 ./FuzzingTool.py -u https://$.domain.com/ -w ~/wordlists/subdomains.csv
 ```
 
-### ListDictionary
-The list dictionary build the wordlist based on a payload list gived in the terminal.
+### ListWordlist
+The list wordlist build the wordlist based on a payload list gived in the terminal.
 ```
 -w [payload1,payload2,...]
 ```
@@ -116,5 +116,5 @@ You can set a range (integer or alphabet) inside or outside of a payload. Only a
 -w [a-z] # Produces [a, b, c, d, ..., z]
 -w [PAY0-10LOAD] # Produces [PAY0LOAD, PAY1LOAD, PAY2LOAD, ..., PAY10LOAD]
 -w ['PAY\-LOAD'] # Produces [PAY-LOAD]
--w [init, 0-10, end1, end2] # Produces [init, 0, 1, 2, 3, ..., 10, end1, end2]
+-w [init,0-10,end1,end2] # Produces [init, 0, 1, 2, 3, ..., 10, end1, end2]
 ```
