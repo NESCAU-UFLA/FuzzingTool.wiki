@@ -200,3 +200,23 @@ Upgrade-Insecure-Requests: 1
 ```
 $ ./FuzzingTool.py -r ~/wordlists/raw-http.txt --scheme https -w ~/wordlists/sqli.txt -V
 ```
+
+## Fuzzing multiple targets
+On FuzzingTool you can set multiple targets! Just follow the previous examples.
+```
+# Using a global wordlist
+$ ./FuzzingTool.py -u http://$.mydomainexample1.com/ -u http://$.mydomainexample2.com/ -w ~/wordlists/subdomains.txt -V2
+
+# Using one wordlist for each target
+$ ./FuzzingTool.py -u http://mydomainexample1.com/$ -w ~/wordlists/paths.txt -u http://$.mydomainexample2.com/ -w ~/wordlists/subdomains.txt -t 50
+```
+
+## Using multiple wordlists
+You can also set multiple wordlists per target, just separate them with `;`. Works on global wodlists too.
+```
+# Only one target
+$ ./FuzzingTool.py -u http://mydomainexample1.com/$ -w 'Robots;~/wordlists/paths.txt' -t 15 --timeout 10 -S --no-colors
+
+# Multiple targets
+$ ./FuzzingTool.py -u http://mydomainexample1.com/$ -w ~/wordlists/paths.txt -u http://$.mydomainexample2.com/ -w '~/wordlists/subdomains.txt;CrtSh;DnsZone' -t 50
+```
