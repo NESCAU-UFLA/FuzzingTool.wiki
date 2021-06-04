@@ -27,6 +27,9 @@ FuzzingTool wouldn't be what it is today without these projects, I recommend you
    * [Data Fuzzing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#data-fuzzing)
    * [URL Fuzzing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#url-fuzzing)
    * [Reading raw HTTP request](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#reading-raw-http-request)
+   * [
+Fuzzing multiple targets](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#fuzzing-multiple-targets)
+   * [Using multiple wordlists](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#using-multiple-wordlists)
  * [Basic Usage](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage)
    * [Base results format](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#base-results-format)
    * [Matching results](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#matching-results)
