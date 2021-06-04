@@ -14,7 +14,7 @@
 | `--proxy` | No | Define the proxy | |
 | `--proxies` | No | Define the file with a list of proxies | |
 | `--cookie` | No | Define the HTTP Cookie header value | |
-| `--timeout` | No | Define the request timeout (in seconds) | None |
+| `--timeout` | No | Define the request timeout (in seconds) | |
 | `--follow-redirects` | No | Force to follow redirects | |
 
 ## Payload options
@@ -31,7 +31,7 @@
 ## Match options
 | Argument | Required | Description | Default |
 | :--- | :---: | :--- | :---: |
-| `-Mc` | No | Match responses based on their status codes | 200 |
+| `-Mc` | No | Match responses based on their status codes | |
 | `-Ms` | No | Match responses based on their length (in bytes) | |
 | `-Mt` | No | Match responses based on their elapsed time (in seconds) | |
 | `--scanner` | No | Define the scanner plugin | |
