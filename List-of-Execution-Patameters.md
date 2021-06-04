@@ -20,7 +20,7 @@
 ## Payload options
 | Argument | Required | Description | Default |
 | :--- | :---: | :--- | :---: |
-| `-w` | Yes | Define the wordlist dictionary | |
+| `-w` | Yes | Define the wordlists with the payloads | |
 | `-e` | No | Define the encoder used on payloads | |
 | `--prefix` | No | Define the prefix used with payload |  |
 | `--suffix` | No | Define the suffix used with payload |  |
@@ -36,11 +36,18 @@
 | `-Mt` | No | Match responses based on their elapsed time (in seconds) | |
 | `--scanner` | No | Define the custom scanner | |
 
+## Display options
+| Argument | Required | Description | Default |
+| :--- | :---: | :--- | :---: |
+| `-S, --simple-output` | No | Set the simple display output mode (affects labels) | |
+| `-V, -V1` | No | Set the common verbose output mode | |
+| `-V2` | No | Set the detailed verbose output mode | |
+| `--no-colors` | No | Disable the colors of the program | |
+
 ## More options
 | Argument | Required | Description | Default |
 | :--- | :---: | :--- | :---: |
-| `(-V, -V1) or -V2` | No | Enable the verbose mode (common or full verbose) | Disabled |
 | `--delay` | No | Define the delay between each request (in seconds) | 0 |
 | `-t` | No | Define the number of threads used in the tests | 1 |
-| `-o` | No | Define the report format | txt |
+| `-o` | No | Define the report name and/or format | txt |
 | `--blacklist-status` | No | Blacklist status codes from response, and take an action when one is detected | |
