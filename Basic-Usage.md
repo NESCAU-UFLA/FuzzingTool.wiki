@@ -1,9 +1,26 @@
 **Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to `FuzzingTool`
 
-## Base results format
-The base result for all the scanners include this format (at least):
-```
-{ requestIndex, requestMethod, payload, RTT, requestElapsedTime, responseElapsedTime, responseStatus, responseLength, responseQuantityOfWords, responseQuantityOfLines }
+## The Result class
+The FuzzingTool result class contains the base result information, and also can handle custom information from the plugins.
+```python
+class Result:
+    """The FuzzingTool result handler
+
+    Attributes:
+        index: The index of the result (same as the request index)
+        payload: The payload used in the request
+        url: The requested target URL
+        method: The method used in the request
+        RTT: The elapsed time on both request and response
+        requestTime: The elapsed time only for the request
+        responseTime: The elapsed time only for the response
+        status: The response HTTP status code
+        length: The length of the response body content
+        words: The quantitty of words in the response body
+        lines: The quantity of lines in the response body
+        custom: A dictionary to store custom data from the plugins
+        response: The raw response object
+    """
 ```
 
 ## Matching results
@@ -56,22 +73,21 @@ For multiple status codes, just separate them with a comma:
 
 ## Default scanners
 ### DataScanner
-The DataScanner is the default scanner for DataFuzzing type of fuzzing. This scanner add two new attributes for the result:
-```
-FuzzingToolResult += { payloadLength, responseBodyText }
+The DataScanner is the default scanner for DataFuzzing type of fuzzing. This scanner add the payload length attribute for the result:
+```python
+result._custom['PayloadLength'] = payloadLength
 ```
 
 ### PathScanner
-The PathScanner is the default scanner for URL PathFuzzing type of fuzzing. This scanner add one new attribute for the result, and change the payload attribute value to the URL path:
-```
-FuzzingToolResult['payload'] = urlPath
-FuzzingToolResult += { redirected }
+The PathScanner is the default scanner for URL PathFuzzing type of fuzzing. This scanner add the redirected attribute for the result:
+```python
+result._custom['redirected'] = redirected
 ```
 
 ### SubdomainScanner
-The SubdomainScanner is the default scanner for URL SubdomainFuzzing type of fuzzing. This scanner add one new attribute for the result:
-```
-FuzzingToolResult += { targetIp }
+The SubdomainScanner is the default scanner for URL SubdomainFuzzing type of fuzzing. This scanner add the target ip attribute for the result:
+```python
+result._custom['ip'] =  targetIp
 ```
 
 ## Default Dictionaries
