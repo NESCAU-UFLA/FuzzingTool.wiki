@@ -20,6 +20,7 @@ FuzzingTool wouldn't be what it is today without these projects, I recommend you
    * [Request options](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters/#request-options)
    * [Payload options](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters/#payload-options)
    * [Match options](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters/#match-options)
+   * [Display options](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters/#display-options)
    * [More options](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters/#more-options)
  * [Usage Examples](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples)
    * [HTTP verb Fuzzing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#http-verb-fuzzing)
