@@ -75,19 +75,19 @@ For multiple status codes, just separate them with a comma:
 ### DataScanner
 The DataScanner is the default scanner for DataFuzzing type of fuzzing. This scanner add the payload length attribute for the result:
 ```python
-result._custom['PayloadLength'] = payloadLength
+result.custom['PayloadLength'] = payloadLength
 ```
 
 ### PathScanner
 The PathScanner is the default scanner for URL PathFuzzing type of fuzzing. This scanner add the redirected attribute for the result:
 ```python
-result._custom['redirected'] = redirected
+result.custom['redirected'] = redirected
 ```
 
 ### SubdomainScanner
 The SubdomainScanner is the default scanner for URL SubdomainFuzzing type of fuzzing. This scanner add the target ip attribute for the result:
 ```python
-result._custom['ip'] =  targetIp
+result.custom['ip'] =  targetIp
 ```
 
 ## Default wordlists
@@ -98,7 +98,7 @@ The file wordlist build the wordlist based on a file.
 ```
 Example:
 ```
-./FuzzingTool.py -u https://$.domain.com/ -w ~/wordlists/subdomains.csv
+./FuzzingTool.py -u https://$.domain.com/ -w ~/wordlists/subdomains.txt
 ```
 
 ### ListWordlist
