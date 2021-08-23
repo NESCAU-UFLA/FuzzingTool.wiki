@@ -17,7 +17,7 @@
 | `--timeout TIMEOUT` | No | Define the request timeout (in seconds) | |
 | `--follow-redirects` | No | Force to follow redirects | False |
 
-## Payload options
+## Wordlist options
 | Argument | Required | Description | Default |
 | :--- | :---: | :--- | :---: |
 | `-w WORDLIST` | Yes | Define the wordlists with the payloads | |
