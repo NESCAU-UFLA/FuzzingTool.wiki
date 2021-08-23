@@ -1,6 +1,6 @@
 **Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to `FuzzingTool`
 
-## Custom scanners
+## Plugin scanners
 ### Reflected
 The reflected scanner checks if the payload was reflected on the response body.
 ```
@@ -21,7 +21,17 @@ Example:
 ./FuzzingTool.py -u https://domainexample.com/?id=$ -w ~/wordlists/sqli.txt --scanner Find='SQL Syntax'
 ```
 
-## Custom wordlists
+### Grep
+Grep content based on a regex match into the response body.
+```
+--scanner Grep=REGEX[;REGEX]*
+```
+Example: Grep emails during the path discovery. Only accept the result if grep an email.
+```
+./FuzzingTool.py -u https://domainexample.com/$ -w 'Robots;~/wordlists/paths.txt' --scanner Grep=email
+```
+
+## Plugin wordlists
 ### CrtSh
 The crtsh build the wordlist for SubdomainFuzzing purposes, based on the content of https://crt.sh/.
 ```
@@ -69,6 +79,17 @@ Examples:
 ./FuzzingTool.py -u https://domainexample.com/$ -w Robots=https://domainexample.com/
 ```
 
+### DnsDumpster
+The DnsDumpster tries to build a wordlist, for SubdomainFuzzing purposes, based on the content of the site dnsdumpster.com.
+```
+-w DnsDumpster=TARGET_HOST
+```
+Examples:
+```
+./FuzzingTool.py -u https://$.domainexample.com/ -w DnsDumpster
+./FuzzingTool.py -u https://$.domainexample.com/ -w DnsDumpster=domainexample.com
+```
+
 ## Encoders
 ### Hex
 Encodes the payload into hexadecimal format.
@@ -86,6 +107,18 @@ Encodes the payload into base64 format.
 Escape HTML entities on payload.
 ```
 -e Html
+```
+
+### HtmlDec
+Encode payload to html decimal format
+```
+-e HtmlDec
+```
+
+### HtmlHex
+Encode payload to html hexadecimal format.
+```
+-e HtmlHex
 ```
 
 ### Url
