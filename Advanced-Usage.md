@@ -111,7 +111,7 @@ It'll encode the payload chained with Html entities and Hexadecimal, resulting i
  * New payload from Html@Hex: `266c743b7363726970742667743b616c65727428293b266c743b2f7363726970742667743b`
 
 ## Encoding by regex
-On FuzzingTool you can also encode specific parts of a payload, by using regex. Here's an example with the same payload `<script>alert();</script>`:
+On FuzzingTool you can also encode specific parts of a payload, by using regex.
 ```bash
 ./FuzzingTool.py -u https://mydomainexample.com/?search=$ -w '[<script>alert()\;</script>]' -e HtmlHex --encode-only '<|>|/'
 ```
