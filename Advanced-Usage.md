@@ -115,7 +115,7 @@ On FuzzingTool you can also encode specific parts of a payload, by using regex.
 ```bash
 ./FuzzingTool.py -u https://mydomainexample.com/?search=$ -w '[<script>alert()\;</script>]' -e HtmlHex --encode-only '<|>|/'
 ```
-It'll encode only the `< > /` characters from the payload, with HtmlHexadecimal
+It'll encode only the `<` `>` `/` characters from the payload, with HtmlHexadecimal
  * New payload from HtmlHex with regex: `&#x3c;script&#x3e;alert();&#x3c;&#x2f;script&#x3e;`
 
 You can combine the options multiple encoders, chained encoders and encode by regex!
