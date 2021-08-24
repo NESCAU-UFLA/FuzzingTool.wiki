@@ -91,6 +91,36 @@ Examples:
 ```
 
 # Encoders
+ * To see all available encoders, see [Plugin encoders](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Advanced-Usage#plugin-encoders)
+
+Encoders are used to encode a payload before sends it to a request. You can set multiple encoders to be used, and also chain these encoders to apply on a single payload instance. Here's some examples: We'll encode this payload `<script>alert();</script>`
+
+## Using multiple encoders
+```bash
+./FuzzingTool.py -u https://mydomainexample.com/?search=$ -w '[<script>alert()\;</script>]' -e Html,Hex
+```
+It'll encode the payload as Html entities and Hexadecimal, resulting in 2 different payloads
+ * New payload from Html: `&lt;script&gt;alert();&lt;/script&gt;`
+ * New payload from Hex: `3c7363726970743e616c65727428293b3c2f7363726970743e`
+
+## Using chained encoders
+```bash
+./FuzzingTool.py -u https://mydomainexample.com/?search=$ -w '[<script>alert()\;</script>]' -e Html@Hex
+```
+It'll encode the payload chained with Html entities and Hexadecimal, resulting in 1 different payload
+ * New payload from Html@Hex: `266c743b7363726970742667743b616c65727428293b266c743b2f7363726970742667743b`
+
+## Encoding by regex
+On FuzzingTool you can also encode specific parts of a payload, by using regex. Here's an example with the same payload `<script>alert();</script>`:
+```bash
+./FuzzingTool.py -u https://mydomainexample.com/?search=$ -w '[<script>alert()\;</script>]' -e HtmlHex --encode-only '<|>|/'
+```
+It'll encode only the `< > /` characters from the payload, with HtmlHexadecimal
+ * New payload from HtmlHex with regex: `&#x3c;script&#x3e;alert();&#x3c;&#x2f;script&#x3e;`
+
+You can combine the options multiple encoders, chained encoders and encode by regex!
+
+## Plugin encoders
 ### Hex
 Encodes the payload into hexadecimal format.
 ```
