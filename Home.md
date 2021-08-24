@@ -37,6 +37,6 @@ Fuzzing multiple targets](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-
    * [Default dictionaries](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#default-dictionaries)
    * [Blacklisting status codes](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#blacklisting-status-codes)
  * [Advanced Usage](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Advanced-Usage)
-   * [Custom scanners](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Advanced-Usage#custom-scanners)
-   * [Custom wordlists](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Advanced-Usage#custom-wordlists)
+   * [Plugin scanners](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Advanced-Usage#plugin-scanners)
+   * [Plugin wordlists](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Advanced-Usage#plugin-wordlists)
    * [Encoders](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Advanced-Usage#encoders)
