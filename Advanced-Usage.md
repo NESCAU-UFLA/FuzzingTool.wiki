@@ -1,7 +1,7 @@
 **Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to `FuzzingTool`
 
-## Plugin scanners
-### Reflected
+# Plugin scanners
+## Reflected
 The reflected scanner checks if the payload was reflected on the response body.
 ```
 --scanner Reflected
@@ -11,7 +11,7 @@ Example:
 ./FuzzingTool.py -u https://domainexample.com/?search=$ -w ~/wordlists/xss.txt --scanner Reflected
 ```
 
-### Find
+## Find
 The find scanner searches for a match REGEX on response body.
 ```
 --scanner Find=REGEX
@@ -21,7 +21,7 @@ Example:
 ./FuzzingTool.py -u https://domainexample.com/?id=$ -w ~/wordlists/sqli.txt --scanner Find='SQL Syntax'
 ```
 
-### Grep
+## Grep
 Grep content based on a regex match into the response body.
 ```
 --scanner Grep=REGEX[;REGEX]*
@@ -31,8 +31,8 @@ Example: Grep emails during the path discovery. Only accept the result if grep a
 ./FuzzingTool.py -u https://domainexample.com/$ -w 'Robots;~/wordlists/paths.txt' --scanner Grep=email
 ```
 
-## Plugin wordlists
-### CrtSh
+# Plugin wordlists
+## CrtSh
 The crtsh build the wordlist for SubdomainFuzzing purposes, based on the content of https://crt.sh/.
 ```
 -w CrtSh=TARGET_HOST
@@ -43,7 +43,7 @@ Examples:
 ./FuzzingTool.py -u https://$.domainexample.com/ -w CrtSh=domainexample.com
 ```
 
-### Overflow
+## Overflow
 The overflow build the wordlist for overflow purposes. You can set the quantity of payloads used, the initial payload, the end of payload list and the repeated payload.
 ```
 -w Overflow=QUANTITY_OF_PAYLOADS,INIT_PAYLOAD:PAYLOAD:END_PAYLOAD
@@ -57,7 +57,7 @@ Example to make a stress request on target (blank payloads):
 ./FuzzingTool.py -u https://domainexample.com/ -w Overflow=50000
 ```
 
-### DnsZone
+## DnsZone
 The DNS Zone tries to build a wordlist, for SubdomainFuzzing purposes, based on a DNS Zone Transfer request for the target.
 ```
 -w DnsZone=TARGET_HOST
@@ -68,7 +68,7 @@ Examples:
 ./FuzzingTool.py -u https://$.domainexample.com/ -w DnsZone=domainexample.com
 ```
 
-### Robots
+## Robots
 The robots build the wordlist for PathFuzzing purposes, using the target robots.txt.
 ```
 -w Robots=TARGET_URL
@@ -79,7 +79,7 @@ Examples:
 ./FuzzingTool.py -u https://domainexample.com/$ -w Robots=https://domainexample.com/
 ```
 
-### DnsDumpster
+## DnsDumpster
 The DnsDumpster tries to build a wordlist, for SubdomainFuzzing purposes, based on the content of the site dnsdumpster.com.
 ```
 -w DnsDumpster=TARGET_HOST
@@ -90,7 +90,7 @@ Examples:
 ./FuzzingTool.py -u https://$.domainexample.com/ -w DnsDumpster=domainexample.com
 ```
 
-## Encoders
+# Encoders
 ### Hex
 Encodes the payload into hexadecimal format.
 ```
