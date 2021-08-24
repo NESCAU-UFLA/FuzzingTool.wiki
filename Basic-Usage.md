@@ -18,8 +18,8 @@ class Result:
         length: The length of the response body content
         words: The quantitty of words in the response body
         lines: The quantity of lines in the response body
-        custom: A dictionary to store custom data from the plugins
-        response: The raw response object
+        custom: A dictionary to store custom data from the scanners
+        response: The Response object from python requests
     """
 ```
 
@@ -48,6 +48,18 @@ You can match results based on response: status code `-Mc`, length `-Ms` and ela
 Combine match options to perform a precise analysis.
 ```
 $ ./FuzzingTool.py -u https://mydomainexample.com/post.php?id= -w ~/wordlists/sqli.txt -Mc 500 -Mt 20 -t 50
+```
+
+You can also set a logic operator with the item that'll be compared. Here's some examples:
+```
+# Match length examples
+-Ms '>=10000' # Set the response size to match greater or equal than 10000 bytes
+-Ms '!=10000' # Set the response size to match different than 10000 bytes
+-Ms '==10000' # Set the response size to match equal than 10000 bytes
+
+# Match time examples
+-Mt '>=30' # Set the request+response elapsed time to match greater or equal than 30 seconds
+-Mt '<30' # Set the request+response elapsed time to match below than 30 seconds
 ```
 
 ## Blacklisting status codes
