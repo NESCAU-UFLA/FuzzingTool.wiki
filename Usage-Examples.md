@@ -77,7 +77,7 @@ $ ./FuzzingTool.py -r ~/wordlists/raw-http1.txt -r ~/wordlists/raw-http2.txt -w 
 
 ## Data Fuzzing
 Here we've two examples of raw POST request format. The first one is about the raw data sended to server during the request.
-```
+```http
 POST /controller/user.php HTTP/1.1
 Host: localhost
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
@@ -96,7 +96,7 @@ User=Login&Login=usr&Pass=usr
 ```
 
 This other is a modified version of the raw, to be readable for the FuzzingTool. Note that the body data was changed, and removed the Cookie from the HTTP Header (we don't want to send the Cookie as part of the request on this example).
-```
+```http
 POST /controller/user.php HTTP/1.1
 Host: localhost
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
@@ -115,7 +115,7 @@ User=Login&Login=$&Pass=$
 
 ## Parameter Fuzzing
 Raw http example for GET request:
-```
+```http
 GET /post.php?id=5 HTTP/1.1
 Host: localhost
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
@@ -130,7 +130,7 @@ Cookie: PHPSESSID=agkkekwsukpvurjmfcasaslj61l
 Upgrade-Insecure-Requests: 1
 ```
 On this example we'll make both parameter fuzzing and HTTP headers fuzzing (look the Cookie header):
-```
+```http
 GET /post.php?id=$ HTTP/1.1
 Host: localhost
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
@@ -147,7 +147,7 @@ Upgrade-Insecure-Requests: 1
 
 ## Using multiple http verbs
 Same example as using POST, but now with more than one http verb.
-```
+```http
 POST,PUT /controller/user.php HTTP/1.1
 Host: localhost
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
@@ -165,7 +165,7 @@ User=Login&Login=$&Pass=$
 ```
 
 ## Path scanning
-```
+```http
 GET /$ HTTP/1.1
 Host: localhost
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
@@ -181,7 +181,7 @@ Upgrade-Insecure-Requests: 1
 ```
 
 ## Subdomain scanning
-```
+```http
 GET / HTTP/1.1
 Host: $.mydomainexample.com
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
