@@ -16,7 +16,7 @@ FuzzingTool wouldn't be what it is today without these projects, I recommend you
  * [Getting Started](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started)
    * [Installing](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started#installing)
    * [Prerequisites](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Getting-Started#prerequisites)
- * [List of Execution Parameters](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters)
+ * [List of Execution Parameters](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Parameters)
    * [Request options](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters/#request-options)
    * [Payload options](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters/#payload-options)
    * [Match options](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/List-of-Execution-Patameters/#match-options)
