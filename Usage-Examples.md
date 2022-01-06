@@ -204,5 +204,5 @@ $ ./FuzzingTool.py -r ~/wordlists/raw-http.txt --scheme https -w ~/wordlists/sql
 # Using multiple wordlists
 You can also set multiple wordlists, just separate them with `;`.
 ```
-$ ./FuzzingTool.py -u http://mydomainexample1.com/$ -w 'Robots;~/wordlists/paths.txt' -t 15 --timeout 10 -S --no-colors
+$ ./FuzzingTool.py -u http://mydomainexample1.com/$ -w 'Robots;/home/user/wordlists/paths.txt' -t 15 --timeout 10 -S --no-colors
 ```
