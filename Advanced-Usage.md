@@ -8,7 +8,7 @@ The reflected scanner checks if the payload was reflected on the response body.
 ```
 Example:
 ```
-./FuzzingTool.py -u https://domainexample.com/?search=$ -w ~/wordlists/xss.txt --scanner Reflected
+./FuzzingTool.py -u https://domainexample.com/?search=FUZZ -w ~/wordlists/xss.txt --scanner Reflected
 ```
 
 ## Find
@@ -18,7 +18,7 @@ The find scanner searches for a match REGEX on response body.
 ```
 Example:
 ```
-./FuzzingTool.py -u https://domainexample.com/?id=$ -w ~/wordlists/sqli.txt --scanner Find='SQL Syntax'
+./FuzzingTool.py -u https://domainexample.com/?id=FUZZ -w ~/wordlists/sqli.txt --scanner Find='SQL Syntax'
 ```
 
 ## Grep
@@ -28,7 +28,7 @@ Grep content based on a regex match into the response body.
 ```
 Example: Grep emails during the path discovery. Only accept the result if grep an email.
 ```
-./FuzzingTool.py -u https://domainexample.com/$ -w 'Robots;~/wordlists/paths.txt' --scanner Grep=email
+./FuzzingTool.py -u https://domainexample.com/FUZZ -w 'Robots;~/wordlists/paths.txt' --scanner Grep=email
 ```
 
 # Plugin wordlists
@@ -39,8 +39,8 @@ The crtsh build the wordlist for SubdomainFuzzing purposes, based on the content
 ```
 Examples:
 ```
-./FuzzingTool.py -u https://$.domainexample.com/ -w CrtSh
-./FuzzingTool.py -u https://$.domainexample.com/ -w CrtSh=domainexample.com
+./FuzzingTool.py -u https://FUZZ.domainexample.com/ -w CrtSh
+./FuzzingTool.py -u https://FUZZ.domainexample.com/ -w CrtSh=domainexample.com
 ```
 
 ## Overflow
@@ -50,7 +50,7 @@ The overflow build the wordlist for overflow purposes. You can set the quantity 
 ```
 Example to get etc/passwd by Path Traversal:
 ```
-./FuzzingTool.py -u https://domainexample.com/?page=$ -w Overflow=10,:../:etc/passwd
+./FuzzingTool.py -u https://domainexample.com/?page=FUZZ -w Overflow=10,:../:etc/passwd
 ```
 Example to make a stress request on target (blank payloads):
 ```
@@ -64,8 +64,8 @@ The DNS Zone tries to build a wordlist, for SubdomainFuzzing purposes, based on 
 ```
 Examples:
 ```
-./FuzzingTool.py -u https://$.domainexample.com/ -w DnsZone
-./FuzzingTool.py -u https://$.domainexample.com/ -w DnsZone=domainexample.com
+./FuzzingTool.py -u https://FUZZ.domainexample.com/ -w DnsZone
+./FuzzingTool.py -u https://FUZZ.domainexample.com/ -w DnsZone=domainexample.com
 ```
 
 ## Robots
@@ -75,8 +75,8 @@ The robots build the wordlist for PathFuzzing purposes, using the target robots.
 ```
 Examples:
 ```
-./FuzzingTool.py -u https://domainexample.com/$ -w Robots
-./FuzzingTool.py -u https://domainexample.com/$ -w Robots=https://domainexample.com/
+./FuzzingTool.py -u https://domainexample.com/FUZZ -w Robots
+./FuzzingTool.py -u https://domainexample.com/FUZZ -w Robots=https://domainexample.com/
 ```
 
 ## DnsDumpster
@@ -86,8 +86,8 @@ The DnsDumpster tries to build a wordlist, for SubdomainFuzzing purposes, based 
 ```
 Examples:
 ```
-./FuzzingTool.py -u https://$.domainexample.com/ -w DnsDumpster
-./FuzzingTool.py -u https://$.domainexample.com/ -w DnsDumpster=domainexample.com
+./FuzzingTool.py -u https://FUZZ.domainexample.com/ -w DnsDumpster
+./FuzzingTool.py -u https://FUZZ.domainexample.com/ -w DnsDumpster=domainexample.com
 ```
 
 # Encoders
@@ -97,7 +97,7 @@ Encoders are used to encode a payload before sends it to a request. You can set 
 
 ## Using multiple encoders
 ```bash
-./FuzzingTool.py -u https://mydomainexample.com/?search=$ -w '[<script>alert()\;</script>]' -e Html,Hex
+./FuzzingTool.py -u https://mydomainexample.com/?search=FUZZ -w '[<script>alert()\;</script>]' -e Html,Hex
 ```
 It'll encode the payload as Html entities and Hexadecimal, resulting in 2 different payloads
  * New payload from Html: `&lt;script&gt;alert();&lt;/script&gt;`
@@ -105,7 +105,7 @@ It'll encode the payload as Html entities and Hexadecimal, resulting in 2 differ
 
 ## Using chained encoders
 ```bash
-./FuzzingTool.py -u https://mydomainexample.com/?search=$ -w '[<script>alert()\;</script>]' -e Html@Hex
+./FuzzingTool.py -u https://mydomainexample.com/?search=FUZZ -w '[<script>alert()\;</script>]' -e Html@Hex
 ```
 It'll encode the payload chained with Html entities and Hexadecimal, resulting in 1 different payload
  * New payload from Html@Hex: `266c743b7363726970742667743b616c65727428293b266c743b2f7363726970742667743b`
@@ -113,7 +113,7 @@ It'll encode the payload chained with Html entities and Hexadecimal, resulting i
 ## Encoding by regex
 On FuzzingTool you can also encode specific parts of a payload, by using regex.
 ```bash
-./FuzzingTool.py -u https://mydomainexample.com/?search=$ -w '[<script>alert()\;</script>]' -e HtmlHex --encode-only '<|>|/'
+./FuzzingTool.py -u https://mydomainexample.com/?search=FUZZ -w '[<script>alert()\;</script>]' -e HtmlHex --encode-only '<|>|/'
 ```
 It'll encode only the `<` `>` `/` characters from the payload, with HtmlHexadecimal
  * New payload from HtmlHex with regex: `&#x3c;script&#x3e;alert();&#x3c;&#x2f;script&#x3e;`
