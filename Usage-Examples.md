@@ -3,12 +3,12 @@
 # HTTP verb Fuzzing
 On FuzzingTool you can set multiple http verbs, and also fuzz them! Here's an example:
 ```
-$ ./FuzzingTool.py -u https://mydomainexample.com/edit.php -X $ -d 'id=5&action=insert' -w ~/wordlists/methods.txt
+$ ./FuzzingTool.py -u https://mydomainexample.com/edit.php -X FUZZ -d 'id=5&action=insert' -w ~/wordlists/methods.txt
 ```
 
 Now here's an example for inner http verb fuzzing:
 ```
-$ ./FuzzingTool.py -u https://mydomainexample.com/edit.php -X POS$T,PUT -d 'id=5&action=insert' -w ~/wordlists/methods.txt
+$ ./FuzzingTool.py -u https://mydomainexample.com/edit.php -X POSFUZZT,PUT -d 'id=5&action=insert' -w ~/wordlists/methods.txt
 ```
 
 # Data Fuzzing
@@ -19,7 +19,7 @@ $ ./FuzzingTool.py -u https://mydomainexample.com/post.php?id= -w ~/wordlists/sq
 ```
 If you want to test more than one parameter, you can just do something like that on url:
 ```
-http://mydomainexample.com/post.php?id=$&user=$
+http://mydomainexample.com/post.php?id=FUZZ&user=FUZZ
 ```
 
 ## Body data fuzzing
@@ -31,11 +31,11 @@ $ ./FuzzingTool.py -w ~/wordlists/sqli.txt -u https://mydomainexample.com/contro
 **Keep in mind**: If neither match results by size or by elapsed time are set, FuzzingTool will ask you for a data comparator to be used for match responses, based on length or elapsed time. But the app looks first for the response status code before look at these elements. So, if you are testing Blind SQLi Time-Based, make sure to allow status code 500 if the server raises internal server error responses.
 
 # URL Fuzzing
-You can set the payload mode on URL for the fuzzing test. It's based on the variable '$' position too.
+You can set the payload mode on URL for the fuzzing test. It's based on the variable 'FUZZ' position too.
 ## Path Scanning
 Example for path scanning (added suffixes to the payload):
 ```
-$ ./FuzzingTool.py -w ~/wordlists/paths.txt -u http://mydomainexample.com/$ --suffix .php,.html
+$ ./FuzzingTool.py -w ~/wordlists/paths.txt -u http://mydomainexample.com/FUZZ --suffix .php,.html
 ```
 If your file paths.txt looks like this:
 ```
@@ -55,14 +55,14 @@ admin-page.html
 
 You can also make subpath scanning, see these urls:
 ```
-http://mydomainexample.com/scripts/$ # <-- subpath inside 'scripts' directory
-http://mydomainexample.com/$/admin.php # <-- enumerate paths
+http://mydomainexample.com/scripts/FUZZ # <-- subpath inside 'scripts' directory
+http://mydomainexample.com/FUZZ/admin.php # <-- enumerate paths
 ```
 
 ## Subdomain Scanning
 Example for subdomain scanning:
 ```
-$ ./FuzzingTool.py -w ~/wordlists/subdomains.txt -u http://$.mydomainexample.com/ --timeout 4 -V -o subdomains.json
+$ ./FuzzingTool.py -w ~/wordlists/subdomains.txt -u http://FUZZ.mydomainexample.com/ --timeout 4 -V -o subdomains.json
 ```
 
 # Reading raw HTTP request
@@ -110,7 +110,7 @@ Connection: keep-alive
 Referer: http://localhost/index.php
 Upgrade-Insecure-Requests: 1
 
-User=Login&Login=$&Pass=$
+User=Login&Login=FUZZ&Pass=FUZZ
 ```
 
 ## Parameter Fuzzing
@@ -131,7 +131,7 @@ Upgrade-Insecure-Requests: 1
 ```
 On this example we'll make both parameter fuzzing and HTTP headers fuzzing (look the Cookie header):
 ```http
-GET /post.php?id=$ HTTP/1.1
+GET /post.php?id=FUZZ HTTP/1.1
 Host: localhost
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
@@ -141,7 +141,7 @@ Content-Type: application/x-www-worm-urlencoded
 Origin: http://localhost
 Connection: keep-alive
 Referer: http://localhost/index.php
-Cookie: PHPSESSID=$agkkekwsukpvurjmfcasaslj61l$
+Cookie: PHPSESSID=FUZZagkkekwsukpvurjmfcasaslj61lFUZZ
 Upgrade-Insecure-Requests: 1
 ```
 
@@ -161,12 +161,12 @@ Connection: keep-alive
 Referer: http://localhost/index.php
 Upgrade-Insecure-Requests: 1
 
-User=Login&Login=$&Pass=$
+User=Login&Login=FUZZ&Pass=FUZZ
 ```
 
 ## Path scanning
 ```http
-GET /$ HTTP/1.1
+GET /FUZZ HTTP/1.1
 Host: localhost
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
@@ -183,7 +183,7 @@ Upgrade-Insecure-Requests: 1
 ## Subdomain scanning
 ```http
 GET / HTTP/1.1
-Host: $.mydomainexample.com
+Host: FUZZ.mydomainexample.com
 User-Agent: Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:85.0) Gecko/20100101 Firefox/85.0
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8
 Accept-Language: en-US,en;q=0.5
@@ -204,5 +204,5 @@ $ ./FuzzingTool.py -r ~/wordlists/raw-http.txt --scheme https -w ~/wordlists/sql
 # Using multiple wordlists
 You can also set multiple wordlists, just separate them with `;`.
 ```
-$ ./FuzzingTool.py -u http://mydomainexample1.com/$ -w 'Robots;/home/user/wordlists/paths.txt' -t 15 --timeout 10 -S --no-colors
+$ ./FuzzingTool.py -u http://mydomainexample1.com/FUZZ -w 'Robots;/home/user/wordlists/paths.txt' -t 15 --timeout 10 -S --no-colors
 ```
