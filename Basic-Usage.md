@@ -110,7 +110,7 @@ The file wordlist build the wordlist based on a file.
 ```
 Example:
 ```
-./FuzzingTool.py -u https://$.domain.com/ -w ~/wordlists/subdomains.txt
+./FuzzingTool.py -u https://FUZZ.domain.com/ -w ~/wordlists/subdomains.txt
 ```
 
 ### ListWordlist
@@ -120,7 +120,7 @@ The list wordlist build the wordlist based on a payload list gived in the termin
 ```
 Example:
 ```
-./FuzzingTool.py -u https://$.domain.com/ -w [cpanel,admin,wp-admin,mail]
+./FuzzingTool.py -u https://FUZZ.domain.com/ -w [cpanel,admin,wp-admin,mail]
 ```
 You can set a range (integer or alphabet) inside or outside of a payload. Only accepts one range per payload. For example:
 ```
