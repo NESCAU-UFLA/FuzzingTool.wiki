@@ -3,12 +3,16 @@
 | `-h, --help` | Misc | Show the help menu and exit | |
 | `-v, --version` | Misc | Show the current version and exit | |
 
-## Request options
+## Target options
 | Argument | Required | Description | Default |
 | :--- | :---: | :--- | :---: |
 | `-r FILE` | Yes/No | Define the file with the raw HTTP request (scheme not specified) | |
-| `--scheme SCHEME` | No | Define the scheme used in the URL | http |
 | `-u URL` | Yes/No | Define the target URL | |
+
+## Request options
+| Argument | Required | Description | Default |
+| :--- | :---: | :--- | :---: |
+| `--scheme SCHEME` | No | Define the scheme used in the URL | http |
 | `-X METHOD` | No | Define the request http verbs (method) | |
 | `-d DATA` | No | Define the request body data | |
 | `--proxy PROXY` | No | Define the proxy | |
@@ -36,6 +40,8 @@
 | `-Mc STATUS` | No | Match responses based on their status codes | |
 | `-Ms LENGTH` | No | Match responses based on their length (in bytes) | |
 | `-Mt TIME` | No | Match responses based on their elapsed time (in seconds) | |
+| `-Mw QTY_WORDS` | No | Match responses based on their quantity of words on body | |
+| `-Ml QTY_LINES` | No | Match responses based on their quantity of lines on body | |
 | `--scanner SCANNER` | No | Define the scanner plugin | |
 
 ## Display options
