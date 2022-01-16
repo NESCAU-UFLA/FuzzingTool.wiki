@@ -68,11 +68,7 @@ $ ./FuzzingTool.py -w ~/wordlists/subdomains.txt -u http://FUZZ.mydomainexample.
 # Reading raw HTTP request
 On this example, you can read the raw http request from a file.
 ```
-$ ./FuzzingTool.py -r ~/wordlists/raw-http.txt -w ~/wordlists/sqli.txt -V
-```
-You can also read multiple raw https for more than one target.
-```
-$ ./FuzzingTool.py -r ~/wordlists/raw-http1.txt -r ~/wordlists/raw-http2.txt -w ~/wordlists/sqli.txt -V
+$ ./FuzzingTool.py -r ~/raw-http.txt -w ~/wordlists/sqli.txt -V
 ```
 
 ## Data Fuzzing
