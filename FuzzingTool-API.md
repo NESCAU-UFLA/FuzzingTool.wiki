@@ -1,7 +1,31 @@
+# Quick demo
+
+## Code
 ```python3
 from fuzzingtool.api import fuzz
+from fuzzingtool.objects import Result
 
+def result_callback(result: Result, valid: bool):
+    if valid:
+        print(result)
 
+fuzz(
+    url="http://testphp.vulnweb.com/FUZZ",
+    wordlist="/home/vitor/wordlists/paths.txt",
+    res_callback=result_callback
+)
+```
+
+## Output
+```
+login.php                      [Code 200 | RTT   235 ms | Size    5.39 KB | Words    432 | Lines   119]
+|_ redirected: 
+images/                        [Code 200 | RTT   220 ms | Size     377 B  | Words     21 | Lines     8]
+|_ redirected: 
+cgi-bin/                       [Code 403 | RTT   209 ms | Size     276 B  | Words     28 | Lines     9]
+|_ redirected:  
+.idea                          [Code 301 | RTT   209 ms | Size     169 B  | Words     11 | Lines     7]
+|_ redirected: http://testphp.vulnweb.com/.idea/
 ```
 
 | CLI | API Param | Type | Description |
