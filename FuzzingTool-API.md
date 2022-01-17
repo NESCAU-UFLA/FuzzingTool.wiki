@@ -5,7 +5,7 @@ from fuzzingtool.api import fuzz
 ```
 
 | CLI | API Param | Type | Description |
-| :--- | :--- | :--- |
+| :--- | :--- | :--- | :--- |
 | `-u` | `url=` | str | Define the target URL |
 | `-r` | `raw_http=` | str | Define the file with the raw HTTP request (scheme not specified) |
 | `--scheme` | `scheme=` | str | Define the scheme used in the URL |
