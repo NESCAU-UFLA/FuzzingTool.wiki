@@ -1,6 +1,6 @@
-# Quick demo
-
-## Code
+# API
+## Quick demo
+### Code
 ```python3
 from fuzzingtool.api import fuzz
 from fuzzingtool.objects import Result
@@ -16,7 +16,7 @@ fuzz(
 )
 ```
 
-## Output
+### Output
 ```
 login.php                      [Code 200 | RTT   235 ms | Size    5.39 KB | Words    432 | Lines   119]
 |_ redirected: 
@@ -28,7 +28,8 @@ cgi-bin/                       [Code 403 | RTT   209 ms | Size     276 B  | Word
 |_ redirected: http://testphp.vulnweb.com/.idea/
 ```
 
-| CLI | API Param | Type | Description |
+# Library and API parameters
+| CLI | Lib Param | Type | Description |
 | :--- | :--- | :--- | :--- |
 | `-u` | `url=` | str | Define the target URL |
 | `-r` | `raw_http=` | str | Define the file with the raw HTTP request (scheme not specified) |
