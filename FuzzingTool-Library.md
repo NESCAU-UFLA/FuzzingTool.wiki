@@ -28,7 +28,7 @@ cgi-bin/                       [Code 403 | RTT   209 ms | Size     276 B  | Word
 |_ redirected: http://testphp.vulnweb.com/.idea/
 ```
 
-# Library and API parameters
+# Library parameters
 | CLI | Lib Param | Type | Description |
 | :--- | :--- | :--- | :--- |
 | `-u` | `url=` | str | Define the target URL |
