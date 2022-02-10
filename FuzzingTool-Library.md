@@ -29,6 +29,14 @@ cgi-bin/                       [Code 403 | RTT   209 ms | Size     276 B  | Word
 ```
 
 # Library parameters
+## Callbacks
+| Callback | Arguments | Description |
+| :--- | :--- | :--- |
+| `res_callback=` | result: Result,<br/>valid: bool | The callback function for the results |
+| `req_ex_callback=` | error: Error | The callback function for the request exceptions |
+| `invalid_host_callback=` | error: Error | The callback function for the invalid hostnames |
+
+## Vars
 | CLI | Lib Param | Type | Description |
 | :--- | :--- | :--- | :--- |
 | `-u` | `url=` | str | Define the target URL |
