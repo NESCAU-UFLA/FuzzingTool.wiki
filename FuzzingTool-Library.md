@@ -30,7 +30,7 @@ cgi-bin/                       [Code 403 | RTT   209 ms | Size     276 B  | Word
 
 # Library parameters
 ## Callbacks
-| Callback | Arguments | Description |
+| Lib Param | Arguments | Description |
 | :--- | :--- | :--- |
 | `res_callback=` | result: Result,<br/>valid: bool | The callback function for the results |
 | `req_ex_callback=` | error: Error | The callback function for the request exceptions |
