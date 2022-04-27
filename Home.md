@@ -38,3 +38,6 @@ FuzzingTool wouldn't be what it is today without these projects, I recommend you
    * [Plugin scanners](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Advanced-Usage#plugin-scanners)
    * [Plugin wordlists](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Advanced-Usage#plugin-wordlists)
    * [Encoders](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Advanced-Usage#encoders)
+ * [FuzzingTool Library](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/FuzzingTool-Library)
+   * [API](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/FuzzingTool-Library#api)
+   * [Library parameters](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/FuzzingTool-Library#library-parameters)
