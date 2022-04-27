@@ -63,8 +63,13 @@ cgi-bin/                       [Code 403 | RTT   209 ms | Size     276 B  | Word
 | `-Ms` | `match_size=` | str | Match responses based on their body length (in bytes) |
 | `-Mw` | `match_words=` | str | Match responses based on their quantity of words on body |
 | `-Ml` | `match_lines=` | str | Match responses based on their quantity of lines on body |
+| `-Mr` | `match_regex=` | str | Match responses based on a regex |
+| `-Fc` | `filter_status=` | str | Exclude responses based on status code(s), separated by comma if more than one |
+| `-Fr` | `filter_regex=` | str | Exclude responses based on a regex |
 | `--scanner` | `scanner=` | str | Define the scanner plugin |
 | `-S` | `simple_output=` | bool | Set the simple display output mode (affects result output) |
-| `--delay` | `delay=` | float | Define the delay between each request (in seconds) |
 | `-t` | `threads=` | int | Define the number of threads used in the tests |
+| `--delay` | `delay=` | float | Define the delay between each request (in seconds) |
 | `--blacklist-status` | `blacklist_status=` | str | Blacklist status codes from response, and take an action when one is detected |
+| `--recursive` | `recursive=` | bool | Set recursive mode for each directory found on path fuzzing |
+| `--max-rlevel` | `max_rlevel=` | int | Define the maximum recursion level from jobs (default: 1) |
