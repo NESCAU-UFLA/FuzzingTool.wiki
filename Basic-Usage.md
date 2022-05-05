@@ -65,7 +65,7 @@ For multiple status codes, just separate them with a comma:
 ### DataScanner
 The DataScanner is the default scanner for DataFuzzing type of fuzzing. This scanner add the payload length attribute for the result:
 ```python
-result.scanners_res['PayloadLength'] = payload_length
+result.scanners_res['DataScanner'].data['PayloadLength'] = payload_length
 ```
 
 ### PathScanner
@@ -75,7 +75,7 @@ result.scanners_res['PathScanner'].data['redirected'] = redirected
 ```
 
 ### SubdomainScanner
-The SubdomainScanner is the default scanner for URL SubdomainFuzzing type of fuzzing. This scanner add the target ip attribute for the result:
+The SubdomainScanner is the default scanner for URL SubdomainFuzzing type of fuzzing. This scanner does not add any information into the result. The IP info is handled by the `HttpHistory` class:
 ```python
 result.history.ip =  target_ip
 ```
