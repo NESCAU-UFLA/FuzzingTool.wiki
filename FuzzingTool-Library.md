@@ -73,3 +73,4 @@ cgi-bin/                       [Code 403 | RTT   209 ms | Size     276 B  | Word
 | `--blacklist-status` | `blacklist_status=` | str | Blacklist status codes from response, and take an action when one is detected |
 | `--recursive` | `recursive=` | bool | Set recursive mode for each directory found on path fuzzing |
 | `--max-rlevel` | `max_rlevel=` | int | Define the maximum recursion level from jobs (default: 1) |
+| `--replay-proxy` | `replay_proxy=` | str | Define the proxy to replay request when found matched results |
