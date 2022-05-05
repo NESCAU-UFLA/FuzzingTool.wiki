@@ -1,5 +1,5 @@
 ## The Result class
-The FuzzingTool result class contains the base result information, and also can handle custom information from the plugins. Chech the attributes from [Result](https://github.com/NESCAU-UFLA/FuzzingTool/blob/master/src/fuzzingtool/objects/result.py)
+The FuzzingTool result class contains the base result information, and also can handle custom information from the plugins. Check the attributes from [Result](https://github.com/NESCAU-UFLA/FuzzingTool/blob/master/src/fuzzingtool/objects/result.py)
 
 ## Matching results
 Every scanner does a match analysis on FuzzingTool result before any other specific scan.
