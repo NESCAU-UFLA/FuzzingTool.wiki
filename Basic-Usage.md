@@ -1,27 +1,5 @@
-**Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to `FuzzingTool`
-
 ## The Result class
-The FuzzingTool result class contains the base result information, and also can handle custom information from the plugins.
-```python
-class Result:
-    """The FuzzingTool result handler
-
-    Attributes:
-        index: The index of the result (same as the request index)
-        payload: The payload used in the request
-        url: The requested target URL
-        method: The method used in the request
-        RTT: The elapsed time on both request and response
-        requestTime: The elapsed time only for the request
-        responseTime: The elapsed time only for the response
-        status: The response HTTP status code
-        length: The length of the response body content
-        words: The quantitty of words in the response body
-        lines: The quantity of lines in the response body
-        custom: A dictionary to store custom data from the scanners
-        response: The Response object from python requests
-    """
-```
+The FuzzingTool result class contains the base result information, and also can handle custom information from the plugins. Chech the attributes from [Result](https://github.com/NESCAU-UFLA/FuzzingTool/blob/master/src/fuzzingtool/objects/result.py)
 
 ## Matching results
 Every scanner does a match analysis on FuzzingTool result before any other specific scan.
@@ -47,7 +25,7 @@ You can match results based on response: status code `-Mc`, length `-Ms` and ela
 
 Combine match options to perform a precise analysis.
 ```
-$ ./FuzzingTool.py -u https://mydomainexample.com/post.php?id= -w ~/wordlists/sqli.txt -Mc 500 -Mt 20 -t 50
+$ fuzzingtool -u https://mydomainexample.com/post.php?id= -w ~/wordlists/sqli.txt -Mc 500 -Mt 20 -t 50
 ```
 
 You can also set a logic operator with the item that'll be compared. Here's some examples:
@@ -87,19 +65,19 @@ For multiple status codes, just separate them with a comma:
 ### DataScanner
 The DataScanner is the default scanner for DataFuzzing type of fuzzing. This scanner add the payload length attribute for the result:
 ```python
-result.custom['PayloadLength'] = payloadLength
+result.scanners_res['PayloadLength'] = payloadLength
 ```
 
 ### PathScanner
 The PathScanner is the default scanner for URL PathFuzzing type of fuzzing. This scanner add the redirected attribute for the result:
 ```python
-result.custom['redirected'] = redirected
+result.scanners_res['PathScanner'].data['redirected'] = redirected
 ```
 
 ### SubdomainScanner
 The SubdomainScanner is the default scanner for URL SubdomainFuzzing type of fuzzing. This scanner add the target ip attribute for the result:
 ```python
-result.custom['ip'] =  targetIp
+result.history.ip =  target_ip
 ```
 
 ## Default wordlists
@@ -110,7 +88,7 @@ The file wordlist build the wordlist based on a file.
 ```
 Example:
 ```
-./FuzzingTool.py -u https://FUZZ.domain.com/ -w ~/wordlists/subdomains.txt
+$ fuzzingtool -u https://FUZZ.domain.com/ -w ~/wordlists/subdomains.txt
 ```
 
 ### ListWordlist
@@ -120,7 +98,7 @@ The list wordlist build the wordlist based on a payload list gived in the termin
 ```
 Example:
 ```
-./FuzzingTool.py -u https://FUZZ.domain.com/ -w [cpanel,admin,wp-admin,mail]
+$ fuzzingtool -u https://FUZZ.domain.com/ -w [cpanel,admin,wp-admin,mail]
 ```
 You can set a range (integer or alphabet) inside or outside of a payload. Only accepts one range per payload. For example:
 ```
