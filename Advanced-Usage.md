@@ -14,13 +14,13 @@ Grep content based on a regex match into the response body (this is not a Regex 
 ```
 --scanner Grep=REGEX[;REGEX]*
 ```
-Example: Grep emails during the path discovery. Only accept the result if grep an email.
+Example: Grep emails during the path discovery.
 ```
 $ fuzzingtool -u https://domainexample.com/FUZZ -w 'Robots;~/wordlists/paths.txt' --scanner Grep=email
 ```
 
 ## Backups
-Look for backups extension on matched responses. This plugin enqueue new payloads for the next job.
+Look for backups extension on matched responses for path fuzzing. This plugin enqueue new payloads for the next job.
 ```
 --scanner Backups=EXTENSION[,EXTENSION]*
 ```
