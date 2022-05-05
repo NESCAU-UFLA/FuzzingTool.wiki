@@ -65,7 +65,7 @@ For multiple status codes, just separate them with a comma:
 ### DataScanner
 The DataScanner is the default scanner for DataFuzzing type of fuzzing. This scanner add the payload length attribute for the result:
 ```python
-result.scanners_res['DataScanner'].data['PayloadLength'] = payload_length
+result.scanners_res['DataScanner'].data['payload_length'] = payload_length
 ```
 
 ### PathScanner
