@@ -25,6 +25,7 @@ FuzzingTool wouldn't be what it is today without these projects, I recommend you
  * [Basic Usage](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage)
    * [Base results format](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#base-results-format)
    * [Matching results](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#matching-results)
+   * [Filtering results](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#filtering-results)
    * [Default scanners](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#default-scanners)
    * [Default dictionaries](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#default-dictionaries)
    * [Blacklisting status codes](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#blacklisting-status-codes)
