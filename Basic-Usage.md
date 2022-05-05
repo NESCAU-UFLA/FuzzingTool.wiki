@@ -2,8 +2,7 @@
 The FuzzingTool result class contains the base result information, and also can handle custom information from the plugins. Check the attributes from [Result](https://github.com/NESCAU-UFLA/FuzzingTool/blob/master/src/fuzzingtool/objects/result.py)
 
 ## Matching results
-Every scanner does a match analysis on FuzzingTool result before any other specific scan.
-You can match results based on response: status code `-Mc`, length `-Ms` and elapsed time `-Mt`. 
+You can match (include) results based on response: status code `-Mc`, length `-Ms`, RTT `-Mt`, quantity of words `-Mw`, quantity of lines `-Ml` and regex `-Mr`
 
 **Match by status code**: Set a single, a list, or a range of status code to match.
 ```
@@ -23,6 +22,21 @@ You can match results based on response: status code `-Mc`, length `-Ms` and ela
 -Mt 30 # Set the request+response elapsed time to match greater than 30 seconds
 ```
 
+**Match by quantity of words**: Set a quantity of words to match on response body
+```
+-Mw 30 # Set the quantity of words to match equals to 30
+```
+
+**Match by quantity of lines**: Set a quantity of lines to match on response body
+```
+-Ml 15 # Set the quantity of lines to match equals to 15
+```
+
+**Match by regex**: Set a regular expression to match on response body
+```
+-Mr '[a-zA-Z]'
+```
+
 Combine match options to perform a precise analysis.
 ```
 $ fuzzingtool -u https://mydomainexample.com/post.php?id= -w ~/wordlists/sqli.txt -Mc 500 -Mt 20 -t 50
@@ -38,6 +52,13 @@ You can also set a logic operator with the item that'll be compared. Here's some
 # Match time examples
 -Mt '>=30' # Set the request+response elapsed time to match greater or equal than 30 seconds
 -Mt '<30' # Set the request+response elapsed time to match below than 30 seconds
+```
+
+## Filtering results
+You can filter (exclude) results based on response: status code `-Fc` and regex `-Fr`. The usage is similar as match results. Here's an example how to use both of them:
+```
+# Include responses by status codes between 200 and 499, but exclude for 404 code
+-Mc 200-499 -Fc 404
 ```
 
 ## Blacklisting status codes
