@@ -23,7 +23,7 @@ FuzzingTool wouldn't be what it is today without these projects, I recommend you
    * [Reading raw HTTP request](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#reading-raw-http-request)
    * [Using multiple wordlists](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Usage-Examples#using-multiple-wordlists)
  * [Basic Usage](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage)
-   * [Base results format](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#base-results-format)
+   * [The Result class](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#the-result-class)
    * [Matching results](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#matching-results)
    * [Filtering results](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#filtering-results)
    * [Blacklisting status codes](https://github.com/NESCAU-UFLA/FuzzingTool/wiki/Basic-Usage#blacklisting-status-codes)
