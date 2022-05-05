@@ -1,21 +1,19 @@
-**Note**: If you installed the app via pip, just replace the `./FuzzingTool.py` to `FuzzingTool`
-
 # HTTP verb Fuzzing
 On FuzzingTool you can set multiple http verbs, and also fuzz them! Here's an example:
 ```
-$ ./FuzzingTool.py -u https://mydomainexample.com/edit.php -X FUZZ -d 'id=5&action=insert' -w ~/wordlists/methods.txt
+$ fuzzingtool -u https://mydomainexample.com/edit.php -X FUZZ -d 'id=5&action=insert' -w ~/wordlists/methods.txt
 ```
 
 Now here's an example for inner http verb fuzzing:
 ```
-$ ./FuzzingTool.py -u https://mydomainexample.com/edit.php -X POSFUZZT,PUT -d 'id=5&action=insert' -w ~/wordlists/methods.txt
+$ fuzzingtool -u https://mydomainexample.com/edit.php -X POSFUZZT,PUT -d 'id=5&action=insert' -w ~/wordlists/methods.txt
 ```
 
 # Data Fuzzing
 ## Parameter data fuzzing
 On this example, you set the parameter variable 'id' as an entry for the fuzzing test. The payloads are read from the file 'sqli.txt'. If no http verb is specified, GET request method will be used by default.
 ```
-$ ./FuzzingTool.py -u https://mydomainexample.com/post.php?id= -w ~/wordlists/sqli.txt -o blind_sqli.csv
+$ fuzzingtool -u https://mydomainexample.com/post.php?id= -w ~/wordlists/sqli.txt -o blind_sqli.csv
 ```
 If you want to test more than one parameter, you can just do something like that on url:
 ```
@@ -25,7 +23,7 @@ http://mydomainexample.com/post.php?id=FUZZ&user=FUZZ
 ## Body data fuzzing
 On this example, you set the body data variables 'login' and 'passw' as entries for the fuzzing test; and also sets the fixed value 'login' for 'user' variable. If no http verb is specified, POST request method will be used by default.
 ```
-$ ./FuzzingTool.py -w ~/wordlists/sqli.txt -u https://mydomainexample.com/controller/user.php -d 'login&passw&user=login'
+$ fuzzingtool -w ~/wordlists/sqli.txt -u https://mydomainexample.com/controller/user.php -d 'login&passw&user=login'
 ```
 
 **Keep in mind**: If neither match results by size or by elapsed time are set, FuzzingTool will ask you for a data comparator to be used for match responses, based on length or elapsed time. But the app looks first for the response status code before look at these elements. So, if you are testing Blind SQLi Time-Based, make sure to allow status code 500 if the server raises internal server error responses.
@@ -35,7 +33,7 @@ You can set the payload mode on URL for the fuzzing test. It's based on the vari
 ## Path Scanning
 Example for path scanning (added suffixes to the payload):
 ```
-$ ./FuzzingTool.py -w ~/wordlists/paths.txt -u http://mydomainexample.com/FUZZ --suffix .php,.html
+$ fuzzingtool -w ~/wordlists/paths.txt -u http://mydomainexample.com/FUZZ --suffix .php,.html
 ```
 If your file paths.txt looks like this:
 ```
@@ -62,13 +60,13 @@ http://mydomainexample.com/FUZZ/admin.php # <-- enumerate paths
 ## Subdomain Scanning
 Example for subdomain scanning:
 ```
-$ ./FuzzingTool.py -w ~/wordlists/subdomains.txt -u http://FUZZ.mydomainexample.com/ --timeout 4 -V -o subdomains.json
+$ fuzzingtool -w ~/wordlists/subdomains.txt -u http://FUZZ.mydomainexample.com/ --timeout 4 -V -o subdomains.json
 ```
 
 # Reading raw HTTP request
 On this example, you can read the raw http request from a file.
 ```
-$ ./FuzzingTool.py -r ~/raw-http.txt -w ~/wordlists/sqli.txt -V
+$ fuzzingtool -r ~/raw-http.txt -w ~/wordlists/sqli.txt -V
 ```
 
 ## Data Fuzzing
@@ -194,11 +192,11 @@ Upgrade-Insecure-Requests: 1
 
 **Note**: FuzzingTool can't determine what is the url scheme based on the file. The default scheme is http. If you want to set a custom scheme, insert the argument `--scheme`
 ```
-$ ./FuzzingTool.py -r ~/wordlists/raw-http.txt --scheme https -w ~/wordlists/sqli.txt -V
+$ fuzzingtool -r ~/wordlists/raw-http.txt --scheme https -w ~/wordlists/sqli.txt -V
 ```
 
 # Using multiple wordlists
 You can also set multiple wordlists, just separate them with `;`.
 ```
-$ ./FuzzingTool.py -u http://mydomainexample1.com/FUZZ -w 'Robots;/home/user/wordlists/paths.txt' -t 15 --timeout 10 -S --no-colors
+$ fuzzingtool -u http://mydomainexample1.com/FUZZ -w 'Robots;/home/user/wordlists/paths.txt' -t 15 --timeout 10 -S --no-colors
 ```
