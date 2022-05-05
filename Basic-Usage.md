@@ -44,13 +44,13 @@ You can also set a logic operator with the item that'll be compared. Here's some
 With setting a status code to blacklist, you avoid the FuzzingTool to keep doing fuzzing tests when a unwanted status is detected.
 ```
 --blacklist-status STATUS:ACTION
-# Available actions: skip | wait
---blacklist-status STATUS:skip # Skips the current target
+# Available actions: stop | wait
+--blacklist-status STATUS:stop # Stops the application
 --blacklist-status STATUS:wait=SECONDS # Pause the app for some seconds
 ```
-For example, if you don't want to stress the server or cause internal errors, just skip the current target when detecting code 500:
+For example, if you don't want to stress the server or cause internal errors, just stop the application when detecting code 500:
 ```
---blacklist-status 500:skip
+--blacklist-status 500:stop
 ```
 Another example, if the server rejects your requests (status 429) you can pause the app for some seconds:
 ```
@@ -58,7 +58,7 @@ Another example, if the server rejects your requests (status 429) you can pause 
 ```
 For multiple status codes, just separate them with a comma:
 ```
---blacklist-status 429,500:skip
+--blacklist-status 429,500:stop # For all codes, do the action stop
 ```
 
 ## Default scanners
