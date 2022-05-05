@@ -108,3 +108,9 @@ You can set a range (integer or alphabet) inside or outside of a payload. Only a
 -w ['PAY\-LOAD'] # Produces [PAY-LOAD]
 -w [init,0-10,end1,end2] # Produces [init, 0, 1, 2, 3, ..., 10, end1, end2]
 ```
+Pay attention to the list separator mark. For multiple wordlists, the separator is `;` and for multiple items in the list the separator is `,`. So, if you want to include these characters in the list, you must ignore them with `\`. For example:
+```
+-w '[pay\,load]' # Produces one payload 'pay,load'
+-w '[pay,loa\,d]' # Produces two payloads [pay, 'loa,d']
+-w '[pay\;load]' # Produces one payload 'pay;load'
+```
