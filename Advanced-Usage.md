@@ -10,7 +10,7 @@ $ fuzzingtool -u https://domainexample.com/?search=FUZZ -w ~/wordlists/xss.txt -
 ```
 
 ## Grep
-Grep content based on a regex match into the response body (this is not a Regex Matcb).
+Grep content based on a regex match into the response body (this is not a Regex Match).
 ```
 --scanner Grep=REGEX[;REGEX]*
 ```
